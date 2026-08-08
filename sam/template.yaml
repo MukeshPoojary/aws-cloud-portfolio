@@ -1,0 +1,51 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Serverless backend for Mukesh S Poojary's AWS portfolio.
+
+Globals:
+  Function:
+    Runtime: python3.11
+    Timeout: 10
+    MemorySize: 256
+    Environment:
+      Variables:
+        VISITOR_TABLE: !Ref PortfolioDataTable
+
+Resources:
+  PortfolioContactHandler:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: mukesh-portfolio-contact-handler
+      Handler: contact_handler.lambda_handler
+      CodeUri: .
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref PortfolioDataTable
+      Events:
+        ContactApi:
+          Type: Api
+          Properties:
+            Path: /contact
+            Method: post
+        VisitorCountApi:
+          Type: Api
+          Properties:
+            Path: /visitor-count
+            Method: get
+
+  PortfolioDataTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: PortfolioData
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: pk
+          AttributeType: S
+      KeySchema:
+        - AttributeName: pk
+          KeyType: HASH
+
+Outputs:
+  ApiUrl:
+    Description: API Gateway endpoint URL
+    Value: !Sub https://${ServerlessRestApi}.execute-api.${AWS::Region}.amazonaws.com/Prod

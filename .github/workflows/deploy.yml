@@ -1,0 +1,39 @@
+name: Deploy AWS Portfolio
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v2
+        with:
+          aws-region: us-east-1
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          role-session-name: github-actions-aws-portfolio
+          web-identity-token-file: ${{ secrets.AWS_WEB_IDENTITY_TOKEN_FILE }}
+
+      - name: Sync static site to S3
+        run: |
+          aws s3 sync . s3://$BUCKET_NAME --delete --exclude '.git/*' --exclude '.github/*' --exclude 'terraform/*' --exclude 'sam/*'
+        env:
+          BUCKET_NAME: ${{ secrets.S3_BUCKET_NAME }}
+
+      - name: Invalidate CloudFront cache
+        run: |
+          aws cloudfront create-invalidation --distribution-id ${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }} --paths '/*'
+
+      - name: Deploy SAM backend
+        run: |
+          sam build --template-file sam/template.yaml
+          sam deploy --template-file .aws-sam/build/template.yaml --stack-name mukesh-portfolio-backend --capabilities CAPABILITY_IAM
+        env:
+          AWS_DEFAULT_REGION: us-east-1

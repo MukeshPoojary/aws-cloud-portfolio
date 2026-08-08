@@ -1,0 +1,249 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mukesh S Poojary | AWS Cloud Portfolio</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div>
+        <p class="eyebrow">AWS Cloud Portfolio</p>
+        <h1>Mukesh S Poojary</h1>
+        <p class="hero-title">AWS Cloud Solutions Architect / DevOps Engineer</p>
+      </div>
+      <nav class="top-nav">
+        <a href="#hero">Home</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero-panel" id="hero">
+        <div class="hero-copy">
+          <span class="section-label">AWS Cloud Engineer</span>
+          <h2>Building secure serverless architecture, cloud automation, and resilient AWS infrastructure.</h2>
+          <p class="hero-desc">I design modern infrastructure using IaC, container orchestration, and event-driven AWS services. This portfolio demonstrates production-ready deployments, automation workflows, and certified AWS expertise.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="assets/resume.pdf" download>Download Resume</a>
+            <a class="btn btn-secondary" href="#contact">Contact Me</a>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <strong>6+</strong>
+              <span>Years Cloud Experience</span>
+            </div>
+            <div>
+              <strong>2</strong>
+              <span>AWS Certifications</span>
+            </div>
+            <div>
+              <strong id="visitorCount">--</strong>
+              <span>Live Visitors</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-terminal">
+          <div class="terminal-header">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="terminal-body">
+            <div class="terminal-output" id="terminalOutput"></div>
+            <div class="terminal-input">
+              <span>aws&gt;</span>
+              <span id="terminalCommand"></span>
+              <span class="terminal-caret">█</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block" id="skills">
+        <div class="section-header">
+          <span class="section-label">Core Skills</span>
+          <h3>Interactive Skills Matrix</h3>
+          <p>Explore my AWS, Infrastructure as Code, CI/CD, and scripting capabilities using tabs.</p>
+        </div>
+        <div class="tabs">
+          <button class="tab-btn active" data-target="aws-services">AWS Services</button>
+          <button class="tab-btn" data-target="infrastructure">Infrastructure as Code</button>
+          <button class="tab-btn" data-target="cicd">CI/CD</button>
+          <button class="tab-btn" data-target="scripting">Scripting</button>
+        </div>
+        <div class="tab-panels">
+          <div class="tab-panel active" id="aws-services">
+            <div class="skill-tags">
+              <span>EC2</span><span>Lambda</span><span>ECS</span><span>S3</span><span>EBS</span><span>EFS</span><span>RDS</span><span>DynamoDB</span><span>VPC</span><span>CloudFront</span><span>Route53</span><span>IAM</span>
+            </div>
+          </div>
+          <div class="tab-panel" id="infrastructure">
+            <div class="skill-tags">
+              <span>CloudFormation</span><span>Terraform</span><span>CDK</span><span>AWS SAM</span><span>Serverless Framework</span>
+            </div>
+          </div>
+          <div class="tab-panel" id="cicd">
+            <div class="skill-tags">
+              <span>GitHub Actions</span><span>AWS CodePipeline</span><span>Docker</span><span>ECS</span><span>Argo CD</span>
+            </div>
+          </div>
+          <div class="tab-panel" id="scripting">
+            <div class="skill-tags">
+              <span>Python</span><span>Bash</span><span>PowerShell</span><span>AWS CLI</span><span>jq</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block accent-block" id="projects">
+        <div class="section-header">
+          <span class="section-label">Project Portfolio</span>
+          <h3>Filterable AWS Projects</h3>
+          <p>Filter projects by Serverless, Containerization, and Automation categories.</p>
+        </div>
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="serverless">Serverless</button>
+          <button class="filter-btn" data-filter="containerization">Containerization</button>
+          <button class="filter-btn" data-filter="automation">Automation</button>
+        </div>
+        <div class="project-grid">
+          <article class="project-card" data-category="serverless automation">
+            <div class="project-top">
+              <h4>Serverless Web App</h4>
+              <span class="project-badge">Serverless</span>
+            </div>
+            <p>React frontend hosted on S3/CloudFront with Lambda-backed APIs, Cognito auth, and DynamoDB persistence.</p>
+            <div class="project-tags">
+              <span>AWS Lambda</span><span>API Gateway</span><span>S3</span><span>CloudFront</span><span>DynamoDB</span>
+            </div>
+            <div class="project-links">
+              <a href="#">Architecture Diagram</a>
+              <a href="#">GitHub</a>
+            </div>
+          </article>
+          <article class="project-card" data-category="containerization automation">
+            <div class="project-top">
+              <h4>Automated CI/CD Pipeline</h4>
+              <span class="project-badge">Automation</span>
+            </div>
+            <p>GitHub Actions deploys Docker services to ECS with CloudFormation rollback and security scanning.</p>
+            <div class="project-tags">
+              <span>GitHub Actions</span><span>ECS</span><span>CloudFormation</span><span>Docker</span>
+            </div>
+            <div class="project-links">
+              <a href="#">Architecture Diagram</a>
+              <a href="#">GitHub</a>
+            </div>
+          </article>
+          <article class="project-card" data-category="automation">
+            <div class="project-top">
+              <h4>Disaster Recovery Setup</h4>
+              <span class="project-badge">Automation</span>
+            </div>
+            <p>Cross-region replication with Route 53 failover and Lambda-driven recovery validation for high availability.</p>
+            <div class="project-tags">
+              <span>Route53</span><span>S3</span><span>RDS</span><span>Lambda</span>
+            </div>
+            <div class="project-links">
+              <a href="#">Architecture Diagram</a>
+              <a href="#">GitHub</a>
+            </div>
+          </article>
+          <article class="project-card" data-category="containerization">
+            <div class="project-top">
+              <h4>Containerized Microservice</h4>
+              <span class="project-badge">Containerization</span>
+            </div>
+            <p>Dockerized API service deployed on ECS Fargate with private VPC networking and application load balancing.</p>
+            <div class="project-tags">
+              <span>ECS</span><span>Fargate</span><span>RDS</span><span>VPC</span>
+            </div>
+            <div class="project-links">
+              <a href="#">Architecture Diagram</a>
+              <a href="#">GitHub</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-block" id="experience">
+        <div class="section-header">
+          <span class="section-label">Certifications</span>
+          <h3>AWS Validation & Work History</h3>
+          <p>Certifications and role-based experience to support cloud initiatives from design through deployment.</p>
+        </div>
+        <div class="cert-grid">
+          <article class="cert-card">
+            <h4>AWS Certified Solutions Architect – Associate</h4>
+            <span class="cert-badge">Validated</span>
+          </article>
+          <article class="cert-card">
+            <h4>AWS Certified Developer – Associate</h4>
+            <span class="cert-badge">Validated</span>
+          </article>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <span class="timeline-date">2023</span>
+            <div>
+              <h4>Senior Cloud Engineer</h4>
+              <p>Delivered architecture modernization, IaC strategy, and release automation for enterprise clients.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-date">2021</span>
+            <div>
+              <h4>Cloud DevOps Specialist</h4>
+              <p>Built AWS-based pipelines, container workflows, and monitoring tooling for production systems.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block accent-block" id="contact">
+        <div class="section-header">
+          <span class="section-label">Get in Touch</span>
+          <h3>Contact & Visitor Engagement</h3>
+          <p>Submit messages directly through the API backend, or connect via GitHub and LinkedIn.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h4>Reach out</h4>
+            <form id="contactForm">
+              <label>Name<input name="name" type="text" placeholder="Your name" required /></label>
+              <label>Email<input name="email" type="email" placeholder="you@example.com" required /></label>
+              <label>Message<textarea name="message" placeholder="Tell me about your project" rows="5" required></textarea></label>
+              <button class="btn btn-primary" type="submit">Send Message</button>
+              <p id="contactStatus" class="status-message"></p>
+            </form>
+          </div>
+          <div class="contact-card">
+            <h4>Connect</h4>
+            <div class="contact-info-group">
+              <a href="https://github.com/[Your Links]" target="_blank" rel="noopener">GitHub</a>
+              <a href="https://www.linkedin.com/in/mukesh-poojary-9781833b6" target="_blank" rel="noopener">LinkedIn</a>
+              <a href="mailto:hello@yourdomain.com">Email</a>
+            </div>
+            <div class="widget-card">
+              <h5>Visitor Counter</h5>
+              <p class="visitor-widget"><strong id="apiVisitorCount">--</strong> visitors recorded</p>
+              <p class="widget-note">Live count pulled from API Gateway / Lambda / DynamoDB.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 Mukesh S Poojary. Built with AWS, infrastructure-as-code, and modern frontend experiences.</p>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>
